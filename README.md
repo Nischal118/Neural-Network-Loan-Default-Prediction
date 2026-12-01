@@ -4,7 +4,24 @@ A Python machine learning project comparing logistic regression and a multilayer
 perceptron (MLP) on a course dataset. The goal is to predict the binary
 `loan_status` label and measure how often each model correctly identifies defaults.
 
-## Held-out results
+## Run the demo
+
+Use Python 3.12. From the repository directory, run:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python train.py data/synthetic_loans.csv
+```
+
+The included CSV contains 800 fictional loan records generated with a fixed
+random seed. Default labels were sampled from a rule using simulated loan
+burden, grade, and prior default status. Some employment lengths and interest
+rates are missing to exercise imputation. The demo prints metrics for the
+synthetic data and gives you a quick way to verify the pipeline.
+
+## Held-out results on the course dataset
 
 | Model | Accuracy | Default precision | Default recall | Default F1 | ROC-AUC | Average precision |
 |---|---:|---:|---:|---:|---:|---:|
@@ -14,7 +31,7 @@ perceptron (MLP) on a course dataset. The goal is to predict the binary
 The MLP found 1,490 of the 2,127 defaults in the test set and missed 637.
 It flagged 118 non-defaults as defaults at the default classification threshold.
 
-## Run locally
+## Run with the course workbook
 
 Use Python 3.12 and a local copy of the ITD 140 course workbook
 (`ITD140_FinalProjectDataSet.xlsx`). The workbook was supplied separately
@@ -23,9 +40,6 @@ columns listed in `train.py`, plus a binary `loan_status` column with
 `1` for default.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
 python train.py /path/to/ITD140_FinalProjectDataSet.xlsx
 ```
 
