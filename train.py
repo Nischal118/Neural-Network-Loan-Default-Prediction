@@ -1,4 +1,4 @@
-"""Train and evaluate loan default classifiers on a local Excel workbook."""
+"""Train and evaluate loan default classifiers on a local CSV or Excel dataset."""
 
 import argparse
 from pathlib import Path
@@ -34,11 +34,14 @@ CATEGORICAL = [
 
 
 def load_data(path):
-    data = pd.read_excel(path)
+    if path.suffix.lower() == ".csv":
+        data = pd.read_csv(path)
+    else:
+        data = pd.read_excel(path)
     columns = NUMERIC + CATEGORICAL + [TARGET]
     missing = sorted(set(columns) - set(data.columns))
     if missing:
-        raise ValueError(f"Missing workbook columns: {', '.join(missing)}")
+        raise ValueError(f"Missing dataset columns: {', '.join(missing)}")
 
     data = data[columns].drop_duplicates()
     if not data[TARGET].isin([0, 1]).all():
@@ -94,7 +97,7 @@ def make_mlp(layers, activation):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("workbook", type=Path, help="Path to the input .xlsx workbook")
+    parser.add_argument("workbook", type=Path, help="Path to the input .csv or .xlsx dataset")
     args = parser.parse_args()
     data = load_data(args.workbook)
     features = data.drop(columns=TARGET)
